@@ -12,7 +12,7 @@ import * as THREE from "three"
 import * as objectsJson from '../data/objects.json';
 import { HelioVector, Body, Vector, Rotation_EQJ_ECL, Equator, Observer, EquatorialCoordinates, HorizontalCoordinates, Horizon, ConstellationInfo, Constellation, Rotation_EQD_ECL } from 'astronomy-engine';
 import { Quality, Settings, resFields } from "../settings";
-import { CSS2DObject } from "../modules/CSS2DRenderer";
+import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { Orbit } from '../utils/orbit_points';
 import Planets from "./planets";
 import { ComponentEnum, angleBetweenZeroVectorForComponent, convertRotationMatrix3, convertRotationMatrix4 } from "../utils/utils";
@@ -97,9 +97,8 @@ class Planet {
 
         this.mesh = new THREE.Mesh()
         this.realMesh = new THREE.Mesh(geometry, material)
-        for (const key in children) {
-            const object = children[key];
-            this.mesh.add(object)
+        for (const object of children) {
+            this.mesh.add(object);
         }
         this.lod.addLevel(this.realMesh, 0)
         this.mesh.add(this.lod)

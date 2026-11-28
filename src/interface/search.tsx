@@ -32,13 +32,13 @@ class SearchBar extends Component {
     state = {
         value: '',
         showingInfoCard: false,
-        results: [] as number[],
+        results: [] as string[],
         drawerOpen: false,
         mobileInfoCardOpen: false,
         locationDialogOpen: false,
         locationUpdater: 0
     }
-    interval: NodeJS.Timer
+    interval: ReturnType<typeof setInterval>
 
     constructor(props: {}) {
         super(props);
@@ -68,6 +68,24 @@ class SearchBar extends Component {
         clearInterval(this.interval);
     }
 
+    private computeResults(raw: string): string[] {
+        const search = raw.trim().toLowerCase()
+        if (!search) return []
+
+        const planetIds = Planets.array(true)
+            .map((p) => p.id)
+            .filter((id) => id.startsWith(search))
+
+        const tree = Stars.indexedTree
+        const start = tree.binarySearchPrefix(search)
+        const stars: string[] = []
+        for (let i = start; i < tree.length && stars.length < 5 && tree[i].startsWith(search); i++) {
+            if (!stars.includes(tree[i])) stars.push(tree[i])
+        }
+
+        return [...planetIds, ...stars]
+    }
+
     searchAndLookAt(s: string) {
         s = s.toLowerCase()
         const star: Star = Stars.indexedDatabase[s]
@@ -81,23 +99,11 @@ class SearchBar extends Component {
     }
 
     handleChange(e: React.ChangeEvent<HTMLInputElement>) {
-        const search = e.target.value.toLowerCase()
-
-        const result = Stars.indexedTree.binarySearchPrefix(search)
-        const slice = Stars.indexedTree.slice(result, result + 5)
-
-        const planets = Planets.array(true)
-        const pResult = planets.map((p) => p.id).binarySearchPrefix(search)
-        var results = []
-        if (planets[pResult]) {
-            results.push(planets[pResult].id)
-        }
-        results = results.concat(slice).filter((value, index, arr) => value.startsWith(search))
-
         this.setState({
             value: e.target.value,
-            results: results,
-        });
+            results: this.computeResults(e.target.value),
+        })
+        // console.log("results for", JSON.stringify(e.target.value), JSON.stringify(this.state.results))
     }
 
     onKeyDown(e) {
@@ -304,7 +310,10 @@ class SearchBar extends Component {
         })
     }
 
-    onClickSearchBar() { SearchBar.hideSearchResults(false) }
+    onClickSearchBar() {
+        this.setState({ results: this.computeResults(this.state.value) })
+        SearchBar.hideSearchResults(false)
+    }
     onClickCloseInfoCard = () => { this.setState({ showingInfoCard: false }) }
     onMenuOpen() { this.setState({ drawerOpen: true }) }
     onMenuClose() { this.setState({ drawerOpen: false }) }
@@ -478,8 +487,8 @@ class SearchBar extends Component {
                                                 ? obj.data.ProperName
                                                 : obj.name
 
-
-                                            return <ListItem disablePadding key={name}>
+                                            // console.log("row", { item, isPlanet: !!Planets[item], obj, name })
+                                            return <ListItem disablePadding key={item}>
                                                 <ListItemButton onClick={() => this.onClickSearchResult(name)}>
                                                     <ListItemIcon>
                                                         <Icon size={1} path={icon}></Icon>

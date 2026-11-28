@@ -14,8 +14,8 @@ import { LinearProgress } from "@mui/material";
 class LoadingScreen extends Component {
     isFirstTime: string = 'false'
 
-    constructor() {
-        super({})
+    constructor(props: {}) {
+        super(props)
 
         this.isFirstTime = localStorage.getItem('first-time') ?? 'true'
         localStorage.setItem('first-time', 'false')

@@ -25,6 +25,9 @@ class Mars extends Planet {
         // TODO: The resolution of this normal map is too low.
         const normalTexture = textureLoader.load('assets/images/textures/mars/1k_mars_normal.jpeg')
 
+        texture.colorSpace = THREE.SRGBColorSpace
+        lowTexture.colorSpace = THREE.SRGBColorSpace
+        
         //? -- MATERIAL -- ?//
         const material = new THREE.MeshStandardMaterial()
         material.map = texture

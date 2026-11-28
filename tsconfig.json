@@ -1,35 +1,42 @@
 {
     "compilerOptions": {
-        "jsx": "react",
-        "outDir": "./built",
-        "allowJs": true,
-        // "module": "es6",
-        "target": "es5",
-        "esModuleInterop": true,
-        "resolveJsonModule": true,
-        "skipLibCheck": true,
-        "incremental": true,
+        "target": "ES2022",
+        "useDefineForClassFields": true,
+
+        "types": ["node"],
+
         "lib": [
-            "dom",
-            "dom.iterable",
-            "esnext"
+            "ES2022",
+            "DOM",
+            "DOM.Iterable"
         ],
-        // "strict": true,
-        "allowSyntheticDefaultImports": true,
-        "forceConsistentCasingInFileNames": true,
-        "noFallthroughCasesInSwitch": true,
+
         "module": "esnext",
-        "moduleResolution": "node",
+        "moduleResolution": "bundler",
+
+        "jsx": "react-jsx",
+
+        "allowJs": true,
+        "esModuleInterop": true,
+        "allowSyntheticDefaultImports": true,
+        "resolveJsonModule": true,
+
         "isolatedModules": true,
         "noEmit": true,
+
+        "skipLibCheck": true,
+        "incremental": true,
+
+        "forceConsistentCasingInFileNames": true,
+        "noFallthroughCasesInSwitch": true,
+
+        "strict": false
     },
-    "files": [
-        "src/index.tsx"
-    ],
     "include": [
         "src"
     ],
     "exclude": [
-        "scripts/**"
+        "node_modules",
+        "scripts"
     ]
 }

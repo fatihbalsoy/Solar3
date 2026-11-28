@@ -18,6 +18,8 @@ class Europa extends JupiterMoon {
         const textureLoader = new THREE.TextureLoader(AppScene.loadingManager)
         const texture = textureLoader.load('assets/images/textures/europa/1k_europa.jpeg')
 
+        texture.colorSpace = THREE.SRGBColorSpace
+        
         //? -- MATERIAL -- ?//
         const material = new THREE.MeshStandardMaterial()
         material.map = texture

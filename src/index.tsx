@@ -22,16 +22,16 @@ const root = ReactDOM.createRoot(
 );
 
 root.render(
-    <ThemeProvider theme={WebsiteTheme}>
-        <CssBaseline />
-        {
-            deviceIsIOS()
-                ? <LowEndDeviceWarningScreen />
-                : <div>
-                    <AppScene />
-                    <SearchBar />
-                    <LoadingScreen />
-                </div>
-        }
-    </ThemeProvider>
+        <ThemeProvider theme={WebsiteTheme}>
+            <CssBaseline />
+            {
+                deviceIsIOS()
+                    ? <LowEndDeviceWarningScreen />
+                    : <div>
+                        <AppScene />
+                        <SearchBar />
+                        <LoadingScreen />
+                    </div>
+            }
+        </ThemeProvider>
 );

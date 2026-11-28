@@ -22,6 +22,9 @@ class Venus extends Planet {
         const texture = textureLoader.load(Planet.getTexturePath(id, null, ["atmosphere"]))
         const lowResTexture = textureLoader.load(Planet.getTexturePath(id, Quality.low, ["atmosphere"]))
 
+        texture.colorSpace = THREE.SRGBColorSpace
+        lowResTexture.colorSpace = THREE.SRGBColorSpace
+
         //? -- MATERIAL -- ?//
         const material = new THREE.MeshStandardMaterial()
         material.map = texture

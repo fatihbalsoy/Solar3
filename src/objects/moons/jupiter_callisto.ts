@@ -18,6 +18,8 @@ class Callisto extends JupiterMoon {
         const textureLoader = new THREE.TextureLoader(AppScene.loadingManager)
         const texture = textureLoader.load('assets/images/textures/callisto/1k_callisto.jpeg')
 
+        texture.colorSpace = THREE.SRGBColorSpace
+
         //? -- MATERIAL -- ?//
         const material = new THREE.MeshStandardMaterial()
         material.map = texture

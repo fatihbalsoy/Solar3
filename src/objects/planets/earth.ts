@@ -30,12 +30,16 @@ class Earth extends Planet {
         const cloudRes = Settings.res2_4k[Settings.quality]
 
         const earthTexture = textureLoader.load('assets/images/textures/earth/' + res + '/month/' + monthNames[month] + '.jpeg')
-        const earthLowResTexure = textureLoader.load('assets/images/textures/earth/2k/month/' + monthNames[month] + '.jpeg')
+        const earthLowResTexture = textureLoader.load('assets/images/textures/earth/2k/month/' + monthNames[month] + '.jpeg')
         const earthNormal = textureLoader.load('assets/images/textures/earth/' + res + '/normal.jpeg')
         const earthRoughness = textureLoader.load('assets/images/textures/earth/' + res + '/roughness.jpeg')
         const earthSpecular = textureLoader.load('assets/images/textures/earth/' + res + '/specular.jpeg')
         const earthEmission = textureLoader.load('assets/images/textures/earth/' + res + '/night_dark.jpeg')
         const earthCloudsTexture = textureLoader.load('assets/images/textures/earth/' + cloudRes + '/clouds.png')
+
+        earthTexture.colorSpace = THREE.SRGBColorSpace
+        earthLowResTexture.colorSpace = THREE.SRGBColorSpace
+        earthCloudsTexture.colorSpace = THREE.SRGBColorSpace
 
         //? -- MATERIAL -- ?//
         const earthMaterial = new THREE.MeshStandardMaterial({
@@ -69,7 +73,7 @@ class Earth extends Planet {
         geometry.setAttribute('uv2', new THREE.BufferAttribute(uv1Array, 2));
         // * Second UV End * //
 
-        super(id, materials, geometry, earthLowResTexure);
+        super(id, materials, geometry, earthLowResTexture);
     }
 
     rotate() {

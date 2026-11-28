@@ -2,3 +2,4 @@ node_modules
 dist/
 built/
 scripts/private/
+tsconfig.tsbuildinfo

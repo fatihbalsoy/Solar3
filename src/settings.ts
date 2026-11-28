@@ -14,7 +14,7 @@ import Planets from "./objects/planets"
 import { totalmem } from 'os'
 import AppScene from "./scene"
 import AppLocation from "./models/location"
-var platform = require('platform');
+import platform from "platform";
 
 export enum Quality {
     high = 2,
@@ -27,7 +27,7 @@ export class Settings {
      * Returns whether the current environment is not built for production.
      * Can be used to display things like an FPS counter when debugging.
      */
-    static isDev = process.env.NODE_ENV !== 'production'
+    static isDev = import.meta.env.DEV;
 
     // does not work well with stars when the camera range is limited
     static lookAt: Planet | Star = Planets.sun

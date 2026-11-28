@@ -11,7 +11,7 @@ import './drawer.scss'
 import { Divider, ListItem, ListItemButton, ListItemIcon, ListItemText, Switch } from '@mui/material';
 import React from 'react';
 import Icon from '@mdi/react';
-import { mdiBookOpenVariant, mdiBug, mdiChartTimelineVariantShimmer, mdiGiftOutline, mdiGithub, mdiMapMarkerOutline, mdiShieldAccountOutline, mdiTune, mdiWeb } from '@mdi/js';
+import { mdiBookOpenVariant, mdiBug, mdiChartTimelineVariantShimmer, mdiCoffee, mdiGiftOutline, mdiGithub, mdiMapMarkerOutline, mdiShieldAccountOutline, mdiTune, mdiWeb } from '@mdi/js';
 import LicenseDialog from './dialog_license';
 import LocationDialog from './dialog_location';
 import AppLocation from '../models/location';
@@ -125,7 +125,7 @@ class DrawerContent extends Component<{}, DrawerContentState> {
 
     render(): ReactNode {
         const website = "fatih.bal.soy"
-        const paypalLink = "paypal.me/fatihbalsoy"
+        const kofiLink = "ko-fi.com/fatihbalsoy"
         const githubLink = "fatihbalsoy/Solar3"
 
         return (
@@ -151,7 +151,7 @@ class DrawerContent extends Component<{}, DrawerContentState> {
                 {this.divider()}
                 <h3>About</h3>
                 {this.listItem("Website", mdiWeb, () => { window.open("https://" + website, "_blank") }, website)}
-                {this.listItem("Donate", mdiGiftOutline, () => { window.open("https://" + paypalLink, "_blank") }, paypalLink)}
+                {this.listItem("Buy me a coffee", mdiCoffee, () => { window.open("https://" + kofiLink, "_blank") }, kofiLink)}
                 {this.listItem("Github", mdiGithub, () => { window.open("https://github.com/" + githubLink, "_blank") }, githubLink)}
                 {this.listItem("Report Issues", mdiBug, () => { window.open("https://github.com/" + githubLink + "/issues", "_blank") })}
                 {this.listItem("Licenses", mdiBookOpenVariant, this.onLicenseDialogOpen)}
