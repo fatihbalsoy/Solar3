@@ -20,6 +20,8 @@ class Neptune extends Planet {
         const textureLoader = new THREE.TextureLoader(AppScene.loadingManager)
         const texture = textureLoader.load(Planet.getTexturePath(id))
 
+        texture.colorSpace = THREE.SRGBColorSpace
+
         //? -- MATERIAL -- ?//
         const material = new THREE.MeshStandardMaterial()
         material.map = texture

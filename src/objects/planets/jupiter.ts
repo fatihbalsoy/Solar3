@@ -23,6 +23,9 @@ class Jupiter extends Planet {
         const texture = textureLoader.load(Planet.getTexturePath(id))
         const lowTexture = textureLoader.load(Planet.getTexturePath(id, Quality.low))
 
+        texture.colorSpace = THREE.SRGBColorSpace
+        lowTexture.colorSpace = THREE.SRGBColorSpace
+
         //? -- MATERIAL -- ?//
         const material = new THREE.MeshStandardMaterial()
         material.map = texture

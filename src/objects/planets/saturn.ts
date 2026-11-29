@@ -24,6 +24,10 @@ class Saturn extends Planet {
         const lowResTexture = textureLoader.load(Planet.getTexturePath(id, Quality.low))
         const ringTexture = textureLoader.load(Planet.getTexturePath(id, null, ["ring", "alpha"], "png"))
 
+        texture.colorSpace = THREE.SRGBColorSpace
+        lowResTexture.colorSpace = THREE.SRGBColorSpace
+        ringTexture.colorSpace = THREE.SRGBColorSpace
+
         //? -- MATERIAL -- ?//
         const material = new THREE.MeshStandardMaterial({
             map: texture,

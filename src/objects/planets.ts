@@ -30,6 +30,14 @@ import Callisto from './moons/jupiter_callisto';
 import Europa from './moons/jupiter_europa';
 import Ganymede from './moons/jupiter_ganymede';
 
+type PlanetKey =
+    | "sun"
+    | "mercury" | "venus" | "earth" | "mars"
+    | "jupiter" | "saturn" | "uranus" | "neptune"
+    | "pluto"
+    | "moon"
+    | "io" | "callisto" | "europa" | "ganymede";
+
 /// Also includes dwarf planets and moons
 class Planets implements Iterable<Planet> {
     static sun: Sun;
@@ -39,11 +47,8 @@ class Planets implements Iterable<Planet> {
     static moon: Moon;
     static io: Io; static callisto: Callisto; static europa: Europa; static ganymede: Ganymede;
 
-    constructor(objects: {}) {
-        for (const key in objects) {
-            const element = objects[key];
-            Planets[key] = element
-        }
+    constructor(objects: Partial<Record<PlanetKey, Planet>>) {
+        Object.assign(Planets, objects);
     }
 
     static array(sort: boolean = false) {
@@ -59,19 +64,8 @@ class Planets implements Iterable<Planet> {
         return sorted
     }
 
-    [Symbol.iterator](): Iterator<Planet> {
-        let index = 0;
-        let items = Planets.array()
-
-        return {
-            next(): IteratorResult<Planet> {
-                if (index >= items.length) {
-                    return { done: true, value: null };
-                }
-
-                return { done: false, value: items[index++] };
-            }
-        };
+    *[Symbol.iterator](): Iterator<Planet> {
+        yield* Planets.array();
     }
 }
 export default Planets

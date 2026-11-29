@@ -7,14 +7,15 @@
  */
 
 import * as THREE from "three"
-import * as TWEEN from '@tweenjs/tween.js'
 import Planet from "../objects/planet"
 import AppScene from "../scene"
 import Settings from "../settings"
 import Star from "../objects/star"
 import Planets from "../objects/planets"
+import { Easing, Group, Tween } from "@tweenjs/tween.js"
 
 class SceneCamera extends THREE.PerspectiveCamera {
+    static tweens = new Group()
     isAnimating: boolean = false
 
     private resetSpeeds() {
@@ -56,10 +57,10 @@ class SceneCamera extends THREE.PerspectiveCamera {
         let currentPlanetCoords = Settings.lookAt.position
         let cameraLookCoords = { x: currentPlanetCoords.x, y: currentPlanetCoords.y, z: currentPlanetCoords.z }
 
-        new TWEEN.Tween(cameraLookCoords)
-            .to(nextPlanetCoords)
+        new Tween(cameraLookCoords, SceneCamera.tweens)
+            .to({ x: nextPlanetCoords.x, y: nextPlanetCoords.y, z: nextPlanetCoords.z })
             .duration(duration)
-            .easing(TWEEN.Easing.Cubic.InOut)
+            .easing(Easing.Cubic.InOut)
             .onStart(() => {
                 this.isAnimating = true
                 Settings.lookAt = object
@@ -81,43 +82,47 @@ class SceneCamera extends THREE.PerspectiveCamera {
      * @param duration The time it takes for the animation to play in milliseconds.
      */
     flyTo(planet: Planet, duration: number) {
-        let planetCoords = planet.position
-        // Convert current camera coordinates to data type accepted by TWEEN
-        let camera = this
-        let cameraCoords = { x: camera.position.x, y: camera.position.y, z: camera.position.z }
+        const camera = this
+        const p = planet.position
+        const fovScale = planet.id == "saturn" ? 0.3 : 0.5
+        const fovRadians = camera.fov * Math.PI / 180
+        const radius = planet.getRadius()
+        const distance = Math.sqrt(
+            Math.pow(radius / Math.tan(fovRadians * fovScale / 2), 2) + Math.pow(radius, 2)
+        )
 
-        // The amount of space for the planet to cover on the screen 
-        // once the camera reaches its destination.
-        var fovScale = .5
-        if (planet.id == "saturn") {
-            fovScale = .3 // This takes saturn's rings into account
+        const toPlanet = new THREE.Vector3(
+            p.x - camera.position.x,
+            p.y - camera.position.y,
+            p.z - camera.position.z
+        )
+        const length = toPlanet.length()
+        console.log("flyTo", planet.id, { planetPos: { x: p.x, y: p.y, z: p.z }, radius, distance, length })
+
+        if (!isFinite(length) || length === 0) {
+            console.warn("flyTo aborted: camera and target are at the same point or position is NaN")
+            return
         }
-        let fovRadians = camera.fov * Math.PI / 180
-        // Calculate the optimal distance between the target planet and the 
-        // camera such that the planet covers the specified area on the screen.
-        let distance = Math.sqrt(Math.pow(planet.getRadius() / Math.tan(fovRadians * fovScale / 2), 2) + Math.pow(planet.getRadius(), 2))
-        // The direction vector facing the camera (in its pre-animation state) from the target planet
-        let p2cVector = new THREE.Vector3(planetCoords.x - camera.position.x, planetCoords.y - camera.position.y, planetCoords.z - camera.position.z)
 
-        // Calculate the distance from the target planet
-        let newCoordsLength = p2cVector.length() - distance
-        // Calculate the camera's new position
-        let newCoordsVector = p2cVector.multiplyScalar(newCoordsLength / p2cVector.length())
-        let newCoords = new THREE.Vector3(camera.position.x + newCoordsVector.x, camera.position.y + newCoordsVector.y, camera.position.z + newCoordsVector.z)
+        const newCoords = new THREE.Vector3(
+            camera.position.x + toPlanet.x * (length - distance) / length,
+            camera.position.y + toPlanet.y * (length - distance) / length,
+            camera.position.z + toPlanet.z * (length - distance) / length
+        )
 
-        new TWEEN.Tween(cameraCoords)
-            .to(newCoords)
+        if (duration <= 0) {
+            camera.position.copy(newCoords)
+            return
+        }
+
+        const cameraCoords = { x: camera.position.x, y: camera.position.y, z: camera.position.z }
+        new Tween(cameraCoords, SceneCamera.tweens)
+            .to({ x: newCoords.x, y: newCoords.y, z: newCoords.z })
             .duration(duration)
-            .easing(TWEEN.Easing.Cubic.InOut)
-            .onStart(() => {
-                this.isAnimating = true
-            })
-            .onUpdate(() => {
-                camera.position.set(cameraCoords.x, cameraCoords.y, cameraCoords.z)
-            })
-            .onComplete(() => {
-                this.isAnimating = false
-            })
+            .easing(Easing.Cubic.InOut)
+            .onStart(() => { this.isAnimating = true })
+            .onUpdate(() => { camera.position.set(cameraCoords.x, cameraCoords.y, cameraCoords.z) })
+            .onComplete(() => { this.isAnimating = false })
             .start()
     }
 }

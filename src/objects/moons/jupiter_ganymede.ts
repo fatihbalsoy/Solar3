@@ -18,6 +18,8 @@ class Ganymede extends JupiterMoon {
         const textureLoader = new THREE.TextureLoader(AppScene.loadingManager)
         const texture = textureLoader.load('assets/images/textures/ganymede/1k_ganymede.jpeg')
 
+        texture.colorSpace = THREE.SRGBColorSpace
+        
         //? -- MATERIAL -- ?//
         const material = new THREE.MeshStandardMaterial()
         material.map = texture

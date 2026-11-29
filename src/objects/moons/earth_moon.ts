@@ -26,6 +26,9 @@ class Moon extends Planet {
         lowTexture.wrapS = texture.wrapS
         lowTexture.offset.x = texture.offset.x
 
+        texture.colorSpace = THREE.SRGBColorSpace
+        lowTexture.colorSpace = THREE.SRGBColorSpace
+
         const normalRes = Settings.quality <= Quality.medium ? 'jpeg' : 'png'
         const normalTexture = textureLoader.load('assets/images/textures/moon/2k_moon_normal.' + normalRes)
         normalTexture.wrapS = THREE.RepeatWrapping

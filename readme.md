@@ -75,7 +75,7 @@ Here are some known issues that will be worked on in the near future:
 
 ## Setup & Build
 
-[![Build Status](https://img.shields.io/github/actions/workflow/status/fatihbalsoy/Solar3/webpack.yml)](https://github.com/fatihbalsoy/Solar3/actions/workflows/webpack.yml)
+[![Build Status](https://img.shields.io/github/actions/workflow/status/fatihbalsoy/Solar3/webpack.yml)](https://github.com/fatihbalsoy/Solar3/actions/workflows/build.yml)
 [![Orbit Calculation Status](https://img.shields.io/github/actions/workflow/status/fatihbalsoy/Solar3/calculate-orbits.yml?color=blue&label=calculate-orbits)](https://github.com/fatihbalsoy/Solar3/actions/workflows/calculate-orbits.yml)
 [![Update Wiki Status](https://img.shields.io/github/actions/workflow/status/fatihbalsoy/Solar3/update-wiki.yml?color=blue&label=update-wiki)](https://github.com/fatihbalsoy/Solar3/actions/workflows/update-wiki.yml)
 
@@ -88,7 +88,7 @@ Run the following commands:
 # Install dependencies (only the first time)
 npm install
 
-# Run the local server at localhost:8080
+# Run the local server
 npm run serve
 
 # Build for production in the dist/ directory
@@ -103,7 +103,7 @@ npm run update-wiki
 # Calculate orbits, update wiki, then build for production
 npm run build:prod:all
 
-# Run build:prod:all and run the local server at localhost:3000
+# Run build:prod:all and run the local server
 npm run serve:prod
 ```
 

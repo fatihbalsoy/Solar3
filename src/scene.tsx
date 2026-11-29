@@ -10,11 +10,11 @@
 import React, { Component } from 'react'
 import * as THREE from 'three'
 import * as TWEEN from '@tweenjs/tween.js'
-import { CSS2DRenderer } from './modules/CSS2DRenderer'
+import { CSS2DRenderer } from 'three/addons/renderers/CSS2DRenderer.js'
 import Stats from 'stats.js'
 import { Orbits } from './utils/orbit_points'
 import Planets from './objects/planets'
-import { OrbitControls } from './modules/OrbitControls'
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { Settings } from './settings'
 
 // Import planet objects and other celestial bodies
@@ -168,6 +168,7 @@ class AppScene extends Component {
             rt.fromEquirectangularTexture(this.renderer, galaxyTexture);
             AppScene.scene.background = rt.texture;
         })
+        galaxyTexture.colorSpace = THREE.SRGBColorSpace
 
         // * ---- * //
 
@@ -186,6 +187,12 @@ class AppScene extends Component {
         }, 1000);
 
         this.start()
+        // new TWEEN.Tween({ x: 0 })
+        //     .to({ x: 1 }, 1000)
+        //     .onStart(() => console.log("tween start"))
+        //     .onUpdate(() => console.log("tween update"))
+        //     .onComplete(() => console.log("tween done"))
+        //     .start()
         AppScene.camera.flyTo(Planets.earth, 0)
     }
 
@@ -297,16 +304,22 @@ class AppScene extends Component {
     }
 
     // Animation loop
+    private frameCount = 0
     animate = () => {
+        // if (this.frameCount++ % 60 === 0) console.log("frame", this.frameCount)
+        this.frameId = window.requestAnimationFrame(this.animate)
         this.statistics.begin()
 
-        this.calculatePositions()
-        AppScene.controls.update()
-        AppScene.camera.update()
+        try {
+            this.calculatePositions()
+            AppScene.controls.update()
+            AppScene.camera.update()
 
-        this.renderScene()
-        this.frameId = window.requestAnimationFrame(this.animate)
-        TWEEN.update()
+            this.renderScene()
+            SceneCamera.tweens.update()
+        } catch (e) {
+            console.error(e)
+        }
 
         this.statistics.end()
     }

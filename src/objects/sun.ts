@@ -26,7 +26,8 @@ class Sun extends Planet {
         geometry.addGroup(0, Infinity, 0)
         super("sun", [sunMaterial], geometry, null);
 
-        const light = new THREE.PointLight(0xffffff, 1.35) // prev intesity: 3
+        const light = new THREE.PointLight(0xffffff, 1.35 * Math.PI) // prev intesity: 3
+        light.decay = 0
         light.position.set(0, 0, 0)
         // light.distance = 0
         light.castShadow = true
