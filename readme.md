@@ -75,7 +75,7 @@ Here are some known issues that will be worked on in the near future:
 
 ## Setup & Build
 
-[![Build Status](https://img.shields.io/github/actions/workflow/status/fatihbalsoy/Solar3/webpack.yml)](https://github.com/fatihbalsoy/Solar3/actions/workflows/webpack.yml)
+[![Build Status](https://img.shields.io/github/actions/workflow/status/fatihbalsoy/Solar3/webpack.yml)](https://github.com/fatihbalsoy/Solar3/actions/workflows/build.yml)
 [![Orbit Calculation Status](https://img.shields.io/github/actions/workflow/status/fatihbalsoy/Solar3/calculate-orbits.yml?color=blue&label=calculate-orbits)](https://github.com/fatihbalsoy/Solar3/actions/workflows/calculate-orbits.yml)
 [![Update Wiki Status](https://img.shields.io/github/actions/workflow/status/fatihbalsoy/Solar3/update-wiki.yml?color=blue&label=update-wiki)](https://github.com/fatihbalsoy/Solar3/actions/workflows/update-wiki.yml)
 
