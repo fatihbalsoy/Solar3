@@ -1,7 +1,7 @@
 {
-  "version": "4.0.0",
-  "description": "Solar4",
-  "name": "solar-system-4js",
+  "version": "1.0.0",
+  "description": "Solar3",
+  "name": "solar-system-3js",
   "repository": "https://github.com/fatihbalsoy/Solar3",
   "license": "AGPL-3.0",
   "scripts": {
