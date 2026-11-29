@@ -88,7 +88,7 @@ Run the following commands:
 # Install dependencies (only the first time)
 npm install
 
-# Run the local server at localhost:8080
+# Run the local server
 npm run serve
 
 # Build for production in the dist/ directory
@@ -103,7 +103,7 @@ npm run update-wiki
 # Calculate orbits, update wiki, then build for production
 npm run build:prod:all
 
-# Run build:prod:all and run the local server at localhost:3000
+# Run build:prod:all and run the local server
 npm run serve:prod
 ```
 
